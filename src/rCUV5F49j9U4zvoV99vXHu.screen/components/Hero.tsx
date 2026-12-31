@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { Check, Download, Eye } from 'lucide-react'
 
 import { basics, goToSection } from '../data'
 import portrait from '../portrait.webp'
@@ -9,6 +10,24 @@ import { Reveal } from './Reveal'
 export function Hero() {
   const [first, last] = basics.name.split(' ')
   const shouldReduceMotion = useReducedMotion()
+  const [downloadConfirmed, setDownloadConfirmed] = useState(false)
+  const downloadTimer = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (downloadTimer.current !== null) {
+        window.clearTimeout(downloadTimer.current)
+      }
+    }
+  }, [])
+
+  function confirmDownload() {
+    setDownloadConfirmed(true)
+    if (downloadTimer.current !== null) {
+      window.clearTimeout(downloadTimer.current)
+    }
+    downloadTimer.current = window.setTimeout(() => setDownloadConfirmed(false), 1500)
+  }
 
   return (
     <section aria-label="Introduction" className="mx-auto max-w-[1360px] px-5 md:px-12">
@@ -87,6 +106,45 @@ export function Hero() {
                 className="inline-flex h-12 items-center whitespace-nowrap rounded-md border border-muted px-5 font-semibold transition-[border-color,scale] duration-150 ease-strong hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]"
               >
                 Get in touch
+              </a>
+              <a
+                href="/Fahry_Fareetheen_CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Fahry Fareetheen CV in a new tab"
+                className="group inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-md border border-muted px-5 font-semibold transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:bg-accent/5 hover:shadow-[0_6px_18px_rgba(45,91,255,0.12)] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]"
+              >
+                <Eye
+                  aria-hidden
+                  size={18}
+                  className="transition-transform duration-200 ease-out group-hover:scale-110 motion-reduce:transform-none"
+                />
+                View CV
+              </a>
+              <a
+                href="/Fahry_Fareetheen_CV.pdf"
+                download="Fahry_Fareetheen_CV.pdf"
+                aria-label="Download Fahry Fareetheen CV"
+                onClick={confirmDownload}
+                className="group inline-flex h-12 min-w-[146px] items-center gap-2 whitespace-nowrap rounded-md border border-muted px-5 font-semibold transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:bg-accent/5 hover:shadow-[0_6px_18px_rgba(45,91,255,0.12)] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]"
+              >
+                {downloadConfirmed ? (
+                  <>
+                    <span className="grid size-[18px] place-items-center rounded-full ring-1 ring-accent transition-transform duration-200 ease-out motion-reduce:transform-none">
+                      <Check aria-hidden size={12} />
+                    </span>
+                    <span aria-live="polite">Downloaded</span>
+                  </>
+                ) : (
+                  <>
+                    <Download
+                      aria-hidden
+                      size={18}
+                      className="transition-transform duration-200 ease-out group-hover:translate-y-0.5 motion-reduce:transform-none"
+                    />
+                    <span>Download CV</span>
+                  </>
+                )}
               </a>
             </motion.div>
           </motion.div>

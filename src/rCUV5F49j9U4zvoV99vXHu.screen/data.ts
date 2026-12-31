@@ -1,8 +1,9 @@
-/** Everything the page states, copied from the supplied JSON. The phone number is left out on purpose. */
+/** Everything the page states, copied from the supplied JSON. */
 export const basics = {
   name: 'Fahry Fareetheen',
   role: 'Entry-Level Web Developer',
   location: 'Batticaloa, Sri Lanka',
+  phone: '+94 76 549 1392',
   email: 'fahry9929@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/fahry-fareetheen00/',
@@ -10,7 +11,19 @@ export const basics = {
   },
   availability: ['On-site', 'Hybrid', 'Remote'],
   summary:
-    'Motivated Entry-Level Web Developer with a solid foundation in HTML, CSS, and JavaScript, complemented by C Programming and Python (Fundamentals). Trained in Web Development through CODL, University of Moratuwa, and certified through American Corner Batticaloa (U.S. Embassy Sri Lanka), Cisco Networking Academy, and LinkedIn Learning. Currently pursuing Cybersecurity studies at Marstech, Mawanella, with a growing interest in web security.',
+    'Motivated Entry-Level Web Developer with a solid foundation in HTML, CSS, and JavaScript, complemented by C Programming and Python (Fundamentals). Trained in Web Development through CODL, University of Moratuwa, and certified through American Corner Batticaloa (U.S. Embassy Sri Lanka), Cisco Networking Academy, and LinkedIn Learning. Currently pursuing Cybersecurity studies at Marstech, Mawanella, with a growing interest in web security. Additional front-end practice includes TypeScript, React, Vite, and Tailwind CSS.',
+}
+
+export const portfolioProject = {
+  title: 'Personal Portfolio Website',
+  stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+  type: 'Solo',
+  liveUrl: 'https://my-portfolio-project-kappa-murex.vercel.app/',
+  repoUrl: 'https://github.com/Fahry0007/MyPortfolioProject.git',
+  highlights: [
+    'Built a responsive personal portfolio website using React, TypeScript, Vite, and Tailwind CSS with smooth animations and modern UI design.',
+    'Implemented light/dark theme switching, deployed on Vercel, and version-controlled on GitHub.',
+  ],
 }
 
 export const groupProject = {
@@ -69,7 +82,7 @@ export const education = [
   },
 ]
 
-export const webTechnologies = ['HTML', 'CSS', 'JavaScript']
+export const webTechnologies = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vite', 'Tailwind CSS']
 
 export const otherSkills = [
   { group: 'Programming languages', items: ['C Programming', 'Python (Fundamentals)'] },

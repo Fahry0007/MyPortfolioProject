@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { groupProject, soloProject } from '../data'
+import { groupProject, portfolioProject, soloProject } from '../data'
 import { ExternalLink } from './ExternalLink'
 import { Reveal } from './Reveal'
 
@@ -59,6 +59,29 @@ export function Projects() {
               <div className="mt-6 flex flex-wrap gap-x-8 text-lg text-accent">
                 <ExternalLink href={soloProject.liveUrl}>Visit the live site</ExternalLink>
                 <ExternalLink href={soloProject.repoUrl}>View the code</ExternalLink>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </article>
+
+      <article className="mx-auto max-w-[1360px] px-5 pb-16 md:px-12 md:pb-24">
+        <Reveal>
+          <h3 className="display text-balance text-5xl md:text-7xl">{portfolioProject.title}</h3>
+          <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12">
+            <div className="text-lg lg:col-span-4">
+              <p className="font-semibold">{portfolioProject.type} project</p>
+              <p className="text-muted">{portfolioProject.stack.join(', ')}</p>
+            </div>
+            <div className="lg:col-span-8">
+              <div className="grid gap-5 text-lg leading-relaxed md:grid-cols-2 md:gap-8">
+                {portfolioProject.highlights.map((highlight) => (
+                  <p key={highlight}>{highlight}</p>
+                ))}
+              </div>
+              <div className="mt-6 flex flex-wrap gap-x-8 text-lg text-accent">
+                <ExternalLink href={portfolioProject.liveUrl}>Visit the live site</ExternalLink>
+                <ExternalLink href={portfolioProject.repoUrl}>View the code</ExternalLink>
               </div>
             </div>
           </div>

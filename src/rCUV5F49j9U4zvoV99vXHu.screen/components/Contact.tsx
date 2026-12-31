@@ -35,13 +35,26 @@ export function Contact({ phone }: Props) {
               <p>{basics.location}</p>
               <p className="text-night-muted">{basics.availability.join(', ')}</p>
             </div>
-            {phone === 'masked' && (
+            {phone !== 'hidden' && (
               <div>
                 <p>
-                  <span aria-hidden>+94 •• ••• ••••</span>
-                  <span className="sr-only">Phone number hidden</span>
+                  {phone === 'masked' ? (
+                    <>
+                      <span aria-hidden>+94 •• ••• ••••</span>
+                      <span className="sr-only">Phone number hidden</span>
+                    </>
+                  ) : (
+                    <a
+                      href={`tel:${basics.phone.replace(/[^\d+]/g, '')}`}
+                      className="transition-colors duration-150 ease-strong hover:text-night-accent"
+                    >
+                      {basics.phone}
+                    </a>
+                  )}
                 </p>
-                <p className="text-night-muted">Phone number kept private</p>
+                <p className="text-night-muted">
+                  {phone === 'masked' ? 'Phone number kept private' : 'Phone'}
+                </p>
               </div>
             )}
             <div className="-mt-2 flex gap-x-8 md:col-start-3 md:justify-end">

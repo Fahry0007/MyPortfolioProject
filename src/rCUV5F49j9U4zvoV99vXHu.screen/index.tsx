@@ -32,10 +32,10 @@ export default function Home(props: Props) {
 
 export const args = {
   theme: 'light',
-  phone: 'masked',
+  phone: 'visible',
 }
 
 export const argTypes = {
   theme: { control: 'radio', options: ['light', 'dark'] },
-  phone: { control: 'radio', options: ['masked', 'hidden'] },
+  phone: { control: 'radio', options: ['visible', 'masked', 'hidden'] },
 }

@@ -20,7 +20,7 @@ export function Skills() {
           <div className="@container mt-6">
             <ul
               aria-label="Web technologies"
-              className="display flex flex-wrap gap-x-[3cqw] gap-y-2 text-[18cqw] text-accent md:flex-nowrap md:text-[9cqw]"
+              className="display flex flex-wrap gap-x-[3cqw] gap-y-2 text-xl text-accent md:flex-nowrap md:text-xl"
             >
               {webTechnologies.map((skill) => (
                 <li key={skill}>{skill}</li>
